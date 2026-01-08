@@ -25,4 +25,11 @@ public class ScreenshotUtil {
             return null;
         }
     }
+
+	public static String captureFullPageScreenshot(WebDriver driver, String string) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	
 }

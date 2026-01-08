@@ -3,14 +3,16 @@ package base;
 import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
+import org.testng.ITestResult;
 import org.testng.annotations.*;
 
 import utils.ConfigReader;
 import utils.DriverFactory;
+import utils.ScreenshotUtil;
 
 public class BaseTest {
 
-    protected WebDriver driver;
+    public static WebDriver driver;
 
     @BeforeMethod
     public void setUp() {
@@ -24,6 +26,17 @@ public class BaseTest {
     }
 
     @AfterMethod
+    
+    public void tearDown(ITestResult result) {
+        String testName = result.getMethod().getMethodName();
+        ScreenshotUtil.takeFullPageScreenshot(driver, testName + "_END");
+
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+    
+
     public void tearDown() {
         DriverFactory.quitDriver();
     }
